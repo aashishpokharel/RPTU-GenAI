@@ -4,7 +4,7 @@
 LaTeX packages that ship with Overleaf (pdfLaTeX, TeX Live 2023+).
 
 1. Create a blank Overleaf project and upload `report.tex` (or paste its contents into `main.tex`).
-2. Replace the two placeholders in the title block: `[Your Full Name]` and `[Student ID]`. The repo URL is already filled in.
+2. The title block is filled in (name, student ID, repo URL) -- change it if you fork the project.
 3. Compile with pdfLaTeX (default). No bibliography or external assets are used.
 
 Notes:
