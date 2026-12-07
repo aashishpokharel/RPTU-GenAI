@@ -55,12 +55,12 @@
 \vspace{3pt}
 
 \section{Paper Pairs \& Selection Rationale}
-Pairs were screened from arXiv abstracts in two areas, Visually Rich Document Understanding (VRDU) and language-model privacy; only papers on the same dataset, benchmark or question were kept, and each was read until its disagreement was two incompatible positions rather than a wording difference.
+All three pairs sit in one corner of applied NLP -- document analysis (visually rich document understanding, VRDU) and model privacy -- and were screened from arXiv abstracts under two rules: keep only papers on the same dataset, benchmark or question, and read until the disagreement is two incompatible positions rather than a wording difference.
 
 \begin{itemize}
-    \item \textbf{Pair 1 (methodological, \texttt{pokharel-pair1}):} Jaume et al.\ (2019), \textit{FUNSD}, vs.\ Vu \& Nguyen (2020), \textit{Revising FUNSD}. B finds annotation errors (pseudo-headers, a logo labelled as header) and so questions FUNSD's validity as a benchmark.
-    \item \textbf{Pair 2 (contradictory results, \texttt{pokharel-pair2}):} Huang et al.\ (2022), \textit{LayoutLMv3}, vs.\ Perot et al.\ (2024), \textit{LMDX}. Both claim state of the art on overlapping VRDU benchmarks, and B reaches it without a dedicated visual encoder, contradicting A's premise that layout-aware encoding is required.
-    \item \textbf{Pair 3 (definition/scope, \texttt{pokharel-pair3}):} Kandpal et al.\ (2022), \textit{Deduplicating Training Data}, vs.\ Lukas et al.\ (2023), \textit{Analyzing Leakage of PII}. Both ask whether curating training data mitigates leakage, but a leak is a duplicated sequence in A and recoverable PII in B, so their conclusions diverge.
+    \item \textbf{Pair 1 (methodological, \texttt{pokharel-pair1}):} Jaume et al.\ (2019), \textit{FUNSD}, vs.\ Vu \& Nguyen (2020), \textit{Revising FUNSD}. Claim in dispute: ``FUNSD provides a consistent, reliable benchmark for form understanding.'' Picked because conflicts start before modelling, in dataset curation.
+    \item \textbf{Pair 2 (contradictory results, \texttt{pokharel-pair2}):} Huang et al.\ (2022), \textit{LayoutLMv3}, vs.\ Perot et al.\ (2024), \textit{LMDX}. Claim in dispute: ``a dedicated visual encoding is necessary for state-of-the-art results in VRDU.'' Picked to mark the field's LLM turn, where prompting drops that dependency.
+    \item \textbf{Pair 3 (definition/scope, \texttt{pokharel-pair3}):} Kandpal et al.\ (2022), \textit{Deduplicating Training Data}, vs.\ Lukas et al.\ (2023), \textit{Analyzing Leakage of PII}. Claim in dispute: ``dataset-level deduplication mitigates privacy risks in language models.'' Picked because attacks differ in kind, and masking or deduplication alone does not preserve privacy.
 \end{itemize}
 
 \section{Prompting Strategies}
