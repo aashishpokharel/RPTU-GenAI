@@ -1,0 +1,288 @@
+{
+  "generated_at": "2026-12-07T21:02:35+00:00",
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "section": "Abstract",
+  "example_section": "Abstract",
+  "temperature": 0.0,
+  "mock": false,
+  "pairs": [
+    "pair_1",
+    "pair_2",
+    "pair_3"
+  ],
+  "strategies": [
+    "zero_shot",
+    "two_shot"
+  ],
+  "prompts_dir": "prompt",
+  "runs": [
+    {
+      "pair": "pair_1",
+      "pair_id": "pokharel-pair1",
+      "domain": "computer science",
+      "section": "Abstract",
+      "paper_a": "FUNSD: A Dataset for Form Understanding in Noisy Scanned Documents",
+      "paper_b": "Revising FUNSD Dataset for Key-Value Detection in Document Images",
+      "gold_conflict_type": "methodological_disagreements",
+      "gold_conflicting_claim": "FUNSD Paper provides a consistent / reliable benchmark for VRDU/Form Understanding tasks",
+      "strategy": "zero_shot",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "temperature": 0.0,
+      "max_tokens": null,
+      "example_pairs": [],
+      "prompt_file": "prompt/pair_1_zero_shot/README.md",
+      "prompt_chars": 5229,
+      "answer": {
+        "conflicting_claim": "Paper A presents FUNSD as a fully annotated dataset with comprehensive annotations suitable for form understanding, whereas Paper B reports that FUNSD contains several labeling inconsistencies that impede its applicability to key-value extraction.",
+        "conflict_type": "Methodological disagreement",
+        "explanation": "Paper A claims FUNSD comprises 199 real, fully annotated scanned forms and describes it as the first publicly available dataset with comprehensive annotations for form understanding. Paper B states that inspecting FUNSD revealed several inconsistencies in labeling that impeded its applicability to the key-value extraction problem, and it describes revisions made to the dataset. The disagreement stems from differing assessments of the dataset's annotation quality, which leads the two texts to different conclusions about FUNSD's suitability for key-value extraction."
+      },
+      "answer_raw": "{\"conflicting_claim\": \"Paper A presents FUNSD as a fully annotated dataset with comprehensive annotations suitable for form understanding, whereas Paper B reports that FUNSD contains several labeling inconsistencies that impede its applicability to key-value extraction.\", \"conflict_type\": \"Methodological disagreement\", \"explanation\": \"Paper A claims FUNSD comprises 199 real, fully annotated scanned forms and describes it as the first publicly available dataset with comprehensive annotations for form understanding. Paper B states that inspecting FUNSD revealed several inconsistencies in labeling that impeded its applicability to the key-value extraction problem, and it describes revisions made to the dataset. The disagreement stems from differing assessments of the dataset's annotation quality, which leads the two texts to different conclusions about FUNSD's suitability for key-value extraction.\"}",
+      "error": null,
+      "answer_empty": false,
+      "conflict_type_normalised": "methodological_disagreements",
+      "conflict_type_valid": true,
+      "explanation_sentences": 3,
+      "claim_overlap": 0.138,
+      "conflict_type_match": true,
+      "warnings": [],
+      "usage": {
+        "prompt_tokens": 1068,
+        "completion_tokens": 155,
+        "total_tokens": 1223,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 172
+      },
+      "api_attempts": 1
+    },
+    {
+      "pair": "pair_1",
+      "pair_id": "pokharel-pair1",
+      "domain": "computer science",
+      "section": "Abstract",
+      "paper_a": "FUNSD: A Dataset for Form Understanding in Noisy Scanned Documents",
+      "paper_b": "Revising FUNSD Dataset for Key-Value Detection in Document Images",
+      "gold_conflict_type": "methodological_disagreements",
+      "gold_conflicting_claim": "FUNSD Paper provides a consistent / reliable benchmark for VRDU/Form Understanding tasks",
+      "strategy": "two_shot",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "temperature": 0.0,
+      "max_tokens": null,
+      "example_pairs": [
+        "pair_2",
+        "pair_3"
+      ],
+      "prompt_file": "prompt/pair_1_two_shot/README.md",
+      "prompt_chars": 11641,
+      "answer": {
+        "conflicting_claim": "FUNSD is a suitable, fully annotated dataset for form understanding and key-value extraction.",
+        "conflict_type": "Methodological disagreement",
+        "explanation": "Paper A presents FUNSD as a fully annotated dataset with comprehensive annotations for form understanding, including entity labeling/linking. Paper B states that inspecting FUNSD revealed several inconsistencies in labeling that impeded its applicability to key-value extraction, and it describes revisions made to the dataset. This disagreement stems from differences in the annotation quality assessment and the resulting data preparation, leading to different conclusions about the dataset's readiness for key-value extraction."
+      },
+      "answer_raw": "{\n  \"conflicting_claim\": \"FUNSD is a suitable, fully annotated dataset for form understanding and key-value extraction.\",\n  \"conflict_type\": \"Methodological disagreement\",\n  \"explanation\": \"Paper A presents FUNSD as a fully annotated dataset with comprehensive annotations for form understanding, including entity labeling/linking. Paper B states that inspecting FUNSD revealed several inconsistencies in labeling that impeded its applicability to key-value extraction, and it describes revisions made to the dataset. This disagreement stems from differences in the annotation quality assessment and the resulting data preparation, leading to different conclusions about the dataset's readiness for key-value extraction.\",\n  \"conflict_type_note\": \"\"\n}",
+      "error": null,
+      "answer_empty": false,
+      "conflict_type_normalised": "methodological_disagreements",
+      "conflict_type_valid": true,
+      "explanation_sentences": 3,
+      "claim_overlap": 0.176,
+      "conflict_type_match": true,
+      "warnings": [],
+      "usage": {
+        "prompt_tokens": 2289,
+        "completion_tokens": 138,
+        "total_tokens": 2427,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 241
+      },
+      "api_attempts": 1
+    },
+    {
+      "pair": "pair_2",
+      "pair_id": "pokharel-pair2",
+      "domain": "computer science",
+      "section": "Abstract",
+      "paper_a": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+      "paper_b": "LMDX: Language Model-based Document Information Extraction and Localization",
+      "gold_conflict_type": "contradictory_results",
+      "gold_conflicting_claim": "Pretrained Multimodal Representation with a dedicated visual encoding is necessary for obtaining State-of-the-Art Results in VRDU",
+      "strategy": "zero_shot",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "temperature": 0.0,
+      "max_tokens": null,
+      "example_pairs": [],
+      "prompt_file": "prompt/pair_2_zero_shot/README.md",
+      "prompt_chars": 6215,
+      "answer": {
+        "conflicting_claim": "Whether multimodal pre-trained models with unified text and image masking objectives (LayoutLMv3) achieve state-of-the-art performance on document understanding tasks including receipt understanding (CORD), or whether LLM-based approaches (LMDX) are needed to set a new state-of-the-art on such benchmarks.",
+        "conflict_type": "Contradictory results",
+        "explanation": "Paper A claims LayoutLMv3 achieves state-of-the-art performance in text-centric tasks including receipt understanding, and its models are publicly available. Paper B states that LLM application to visually rich document information extraction has not yet been successful and that LMDX, applied to PaLM 2-S and Gemini Pro and evaluated on VRDU and CORD benchmarks, sets a new state-of-the-art. Both texts make incompatible assertions about which approach achieves state-of-the-art on receipt/document extraction benchmarks such as CORD, which is the basis for classifying this as contradictory results."
+      },
+      "answer_raw": "{\"conflicting_claim\": \"Whether multimodal pre-trained models with unified text and image masking objectives (LayoutLMv3) achieve state-of-the-art performance on document understanding tasks including receipt understanding (CORD), or whether LLM-based approaches (LMDX) are needed to set a new state-of-the-art on such benchmarks.\", \"conflict_type\": \"Contradictory results\", \"explanation\": \"Paper A claims LayoutLMv3 achieves state-of-the-art performance in text-centric tasks including receipt understanding, and its models are publicly available. Paper B states that LLM application to visually rich document information extraction has not yet been successful and that LMDX, applied to PaLM 2-S and Gemini Pro and evaluated on VRDU and CORD benchmarks, sets a new state-of-the-art. Both texts make incompatible assertions about which approach achieves state-of-the-art on receipt/document extraction benchmarks such as CORD, which is the basis for classifying this as contradictory results.\"}",
+      "error": null,
+      "answer_empty": false,
+      "conflict_type_normalised": "contradictory_results",
+      "conflict_type_valid": true,
+      "explanation_sentences": 3,
+      "claim_overlap": 0.077,
+      "conflict_type_match": true,
+      "warnings": [],
+      "usage": {
+        "prompt_tokens": 1232,
+        "completion_tokens": 199,
+        "total_tokens": 1431,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 208
+      },
+      "api_attempts": 1
+    },
+    {
+      "pair": "pair_2",
+      "pair_id": "pokharel-pair2",
+      "domain": "computer science",
+      "section": "Abstract",
+      "paper_a": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+      "paper_b": "LMDX: Language Model-based Document Information Extraction and Localization",
+      "gold_conflict_type": "contradictory_results",
+      "gold_conflicting_claim": "Pretrained Multimodal Representation with a dedicated visual encoding is necessary for obtaining State-of-the-Art Results in VRDU",
+      "strategy": "two_shot",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "temperature": 0.0,
+      "max_tokens": null,
+      "example_pairs": [
+        "pair_1",
+        "pair_3"
+      ],
+      "prompt_file": "prompt/pair_2_two_shot/README.md",
+      "prompt_chars": 11631,
+      "answer": {
+        "conflicting_claim": "LLM-based approaches without explicit layout encoding can achieve state-of-the-art performance on visually rich document information extraction tasks such as VRDU and CORD",
+        "conflict_type": "Methodological disagreement",
+        "explanation": "Paper A argues that multimodal pre-trained models for Document AI should use unified text and image masking plus a word-patch alignment objective, and reports state-of-the-art results on text-centric tasks including form understanding and receipt understanding. Paper B states that the absence of layout encoding within LLMs is a main obstacle to adopting them for visually rich document extraction, yet introduces LMDX to reframe the task for an LLM and reports a new state-of-the-art on VRDU and CORD. The disagreement stems from different methodological positions on whether explicit layout encoding is required for strong document extraction performance."
+      },
+      "answer_raw": "{\"conflicting_claim\": \"LLM-based approaches without explicit layout encoding can achieve state-of-the-art performance on visually rich document information extraction tasks such as VRDU and CORD\", \"conflict_type\": \"Methodological disagreement\", \"explanation\": \"Paper A argues that multimodal pre-trained models for Document AI should use unified text and image masking plus a word-patch alignment objective, and reports state-of-the-art results on text-centric tasks including form understanding and receipt understanding. Paper B states that the absence of layout encoding within LLMs is a main obstacle to adopting them for visually rich document extraction, yet introduces LMDX to reframe the task for an LLM and reports a new state-of-the-art on VRDU and CORD. The disagreement stems from different methodological positions on whether explicit layout encoding is required for strong document extraction performance.\"}",
+      "error": null,
+      "answer_empty": false,
+      "conflict_type_normalised": "methodological_disagreements",
+      "conflict_type_valid": true,
+      "explanation_sentences": 3,
+      "claim_overlap": 0.138,
+      "conflict_type_match": false,
+      "warnings": [],
+      "usage": {
+        "prompt_tokens": 2282,
+        "completion_tokens": 171,
+        "total_tokens": 2453,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 234
+      },
+      "api_attempts": 1
+    },
+    {
+      "pair": "pair_3",
+      "pair_id": "pokharel-pair3",
+      "domain": "computer science",
+      "section": "Abstract",
+      "paper_a": "Deduplicating Training Data Mitigates Privacy Risks in Language Models",
+      "paper_b": "Analyzing Leakage of Personally Identifiable Information in Language Models",
+      "gold_conflict_type": "definition_scope_mismatch",
+      "gold_conflicting_claim": "Dataset-level deduplication mitigates privacy risks in language models",
+      "strategy": "zero_shot",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "temperature": 0.0,
+      "max_tokens": null,
+      "example_pairs": [],
+      "prompt_file": "prompt/pair_3_zero_shot/README.md",
+      "prompt_chars": 6419,
+      "answer": {
+        "conflicting_claim": "Whether existing privacy attacks on language models remain practical and whether defenses such as deduplication or differential privacy are sufficient to prevent leakage of training data, including PII.",
+        "conflict_type": "Methodological disagreement",
+        "explanation": "Paper A argues that the success of privacy attacks is largely due to duplication in web-scraped training sets, that existing memorization-detection methods have near-chance accuracy on non-duplicated sequences, and that deduplication makes models considerably more secure, motivating a reevaluation of the practicality of existing privacy attacks. Paper B instead reports novel attacks that extract up to 10× more PII sequences than existing attacks and shows that sentence-level differential privacy still leaks about 3% of PII sequences, indicating continued leakage risk. The two texts thus reach different conclusions about attack practicality and defense sufficiency, which stems from their differing attack setups and defenses (duplication-focused memorization analysis versus game-based PII extraction, inference, and reconstruction attacks against GPT-2 models fine-tuned with and without defenses)."
+      },
+      "answer_raw": "{\"conflicting_claim\": \"Whether existing privacy attacks on language models remain practical and whether defenses such as deduplication or differential privacy are sufficient to prevent leakage of training data, including PII.\", \"conflict_type\": \"Methodological disagreement\", \"explanation\": \"Paper A argues that the success of privacy attacks is largely due to duplication in web-scraped training sets, that existing memorization-detection methods have near-chance accuracy on non-duplicated sequences, and that deduplication makes models considerably more secure, motivating a reevaluation of the practicality of existing privacy attacks. Paper B instead reports novel attacks that extract up to 10× more PII sequences than existing attacks and shows that sentence-level differential privacy still leaks about 3% of PII sequences, indicating continued leakage risk. The two texts thus reach different conclusions about attack practicality and defense sufficiency, which stems from their differing attack setups and defenses (duplication-focused memorization analysis versus game-based PII extraction, inference, and reconstruction attacks against GPT-2 models fine-tuned with and without defenses).\", \"conflict_type_note\": \"\"}",
+      "error": null,
+      "answer_empty": false,
+      "conflict_type_normalised": "methodological_disagreements",
+      "conflict_type_valid": true,
+      "explanation_sentences": 3,
+      "claim_overlap": 0.174,
+      "conflict_type_match": false,
+      "warnings": [],
+      "usage": {
+        "prompt_tokens": 1284,
+        "completion_tokens": 227,
+        "total_tokens": 1511,
+        "prompt_tokens_details": {
+          "cached_tokens": 1150
+        },
+        "prompt_cache_hit_tokens": 1150,
+        "prompt_cache_miss_tokens": 134
+      },
+      "api_attempts": 1
+    },
+    {
+      "pair": "pair_3",
+      "pair_id": "pokharel-pair3",
+      "domain": "computer science",
+      "section": "Abstract",
+      "paper_a": "Deduplicating Training Data Mitigates Privacy Risks in Language Models",
+      "paper_b": "Analyzing Leakage of Personally Identifiable Information in Language Models",
+      "gold_conflict_type": "definition_scope_mismatch",
+      "gold_conflicting_claim": "Dataset-level deduplication mitigates privacy risks in language models",
+      "strategy": "two_shot",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "temperature": 0.0,
+      "max_tokens": null,
+      "example_pairs": [
+        "pair_1",
+        "pair_2"
+      ],
+      "prompt_file": "prompt/pair_3_two_shot/README.md",
+      "prompt_chars": 11462,
+      "answer": {
+        "conflicting_claim": "Existing privacy attacks on language models succeed primarily because of duplication in training data, and deduplication makes models considerably more secure against these attacks.",
+        "conflict_type": "Methodological disagreement",
+        "explanation": "Paper A attributes the success of memorization-based privacy attacks largely to duplication in web-scraped training sets and reports that deduplication makes models considerably more secure. Paper B instead frames PII leakage as a risk that persists despite dataset curation such as scrubbing, and reports that sentence-level differential privacy still leaks about 3% of PII sequences. The two texts thus reach different conclusions about how far existing defenses reduce leakage, which stems from their differing attack setups and defenses (deduplication versus scrubbing and differential privacy) rather than from a shared benchmark."
+      },
+      "answer_raw": "{\"conflicting_claim\": \"Existing privacy attacks on language models succeed primarily because of duplication in training data, and deduplication makes models considerably more secure against these attacks.\", \"conflict_type\": \"Methodological disagreement\", \"explanation\": \"Paper A attributes the success of memorization-based privacy attacks largely to duplication in web-scraped training sets and reports that deduplication makes models considerably more secure. Paper B instead frames PII leakage as a risk that persists despite dataset curation such as scrubbing, and reports that sentence-level differential privacy still leaks about 3% of PII sequences. The two texts thus reach different conclusions about how far existing defenses reduce leakage, which stems from their differing attack setups and defenses (deduplication versus scrubbing and differential privacy) rather than from a shared benchmark.\"}",
+      "error": null,
+      "answer_empty": false,
+      "conflict_type_normalised": "methodological_disagreements",
+      "conflict_type_valid": true,
+      "explanation_sentences": 3,
+      "claim_overlap": 0.19,
+      "conflict_type_match": false,
+      "warnings": [],
+      "usage": {
+        "prompt_tokens": 2264,
+        "completion_tokens": 164,
+        "total_tokens": 2428,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 216
+      },
+      "api_attempts": 1
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# The real API key lives here - never commit it.
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Scratch output of the most recent run; kept batches live in results/<prompt version>/
+results/last_run/

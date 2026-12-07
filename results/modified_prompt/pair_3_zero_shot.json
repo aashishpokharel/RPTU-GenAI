@@ -1,0 +1,43 @@
+{
+  "pair": "pair_3",
+  "pair_id": "pokharel-pair3",
+  "domain": "computer science",
+  "section": "Abstract",
+  "paper_a": "Deduplicating Training Data Mitigates Privacy Risks in Language Models",
+  "paper_b": "Analyzing Leakage of Personally Identifiable Information in Language Models",
+  "gold_conflict_type": "definition_scope_mismatch",
+  "gold_conflicting_claim": "Dataset-level deduplication mitigates privacy risks in language models",
+  "strategy": "zero_shot",
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature": 0.0,
+  "max_tokens": null,
+  "example_pairs": [],
+  "prompt_file": "prompt/pair_3_zero_shot/README.md",
+  "prompt_chars": 6419,
+  "answer": {
+    "conflicting_claim": "Whether existing privacy attacks on language models remain practical and whether defenses such as deduplication or differential privacy are sufficient to prevent leakage of training data, including PII.",
+    "conflict_type": "Methodological disagreement",
+    "explanation": "Paper A argues that the success of privacy attacks is largely due to duplication in web-scraped training sets, that existing memorization-detection methods have near-chance accuracy on non-duplicated sequences, and that deduplication makes models considerably more secure, motivating a reevaluation of the practicality of existing privacy attacks. Paper B instead reports novel attacks that extract up to 10× more PII sequences than existing attacks and shows that sentence-level differential privacy still leaks about 3% of PII sequences, indicating continued leakage risk. The two texts thus reach different conclusions about attack practicality and defense sufficiency, which stems from their differing attack setups and defenses (duplication-focused memorization analysis versus game-based PII extraction, inference, and reconstruction attacks against GPT-2 models fine-tuned with and without defenses)."
+  },
+  "answer_raw": "{\"conflicting_claim\": \"Whether existing privacy attacks on language models remain practical and whether defenses such as deduplication or differential privacy are sufficient to prevent leakage of training data, including PII.\", \"conflict_type\": \"Methodological disagreement\", \"explanation\": \"Paper A argues that the success of privacy attacks is largely due to duplication in web-scraped training sets, that existing memorization-detection methods have near-chance accuracy on non-duplicated sequences, and that deduplication makes models considerably more secure, motivating a reevaluation of the practicality of existing privacy attacks. Paper B instead reports novel attacks that extract up to 10× more PII sequences than existing attacks and shows that sentence-level differential privacy still leaks about 3% of PII sequences, indicating continued leakage risk. The two texts thus reach different conclusions about attack practicality and defense sufficiency, which stems from their differing attack setups and defenses (duplication-focused memorization analysis versus game-based PII extraction, inference, and reconstruction attacks against GPT-2 models fine-tuned with and without defenses).\", \"conflict_type_note\": \"\"}",
+  "error": null,
+  "answer_empty": false,
+  "conflict_type_normalised": "methodological_disagreements",
+  "conflict_type_valid": true,
+  "explanation_sentences": 3,
+  "claim_overlap": 0.174,
+  "conflict_type_match": false,
+  "warnings": [],
+  "usage": {
+    "prompt_tokens": 1284,
+    "completion_tokens": 227,
+    "total_tokens": 1511,
+    "prompt_tokens_details": {
+      "cached_tokens": 1150
+    },
+    "prompt_cache_hit_tokens": 1150,
+    "prompt_cache_miss_tokens": 134
+  },
+  "api_attempts": 1
+}

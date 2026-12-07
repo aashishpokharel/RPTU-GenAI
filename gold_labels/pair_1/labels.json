@@ -1,0 +1,23 @@
+{
+    "pair_id": "pokharel-pair1",
+    "domain": "computer science",
+    "paper_a": {
+        "title": "FUNSD: A Dataset for Form Understanding in Noisy Scanned Documents",
+        "authors": "Guillaume Jaume, Hazım Kemal Ekenel, Jean-Philippe Thiran",
+        "year": 2019,
+        "doi_or_url": "https://arxiv.org/abs/1905.13538"
+    },
+    "paper_b": {
+        "title": "Revising FUNSD Dataset for Key-Value Detection in Document Images",
+        "authors": "Hieu M. Vu, Diep Thi-Ngoc Nguyen",
+        "year": 2020,
+        "doi_or_url": "https://arxiv.org/abs/2010.05322"
+    },
+    "conflicting_claim": "FUNSD Paper provides a consistent / reliable benchmark for VRDU/Form Understanding tasks",
+    "conflict_type": "methodological_disagreements",
+    "evidence_a": "Paper-B, Section 2.2 : Inconsistency Issues",
+    "evidence_b": "Paper-B, Section 2.2, Figure 1 :  The MEDIA and SPACE/COLOR text are not actually headers but are just a way to represent changing relation",
+    "evidence_c": "Paper-B, Section 2.2, Figure 2 : Lorillard is not a header but just a logo. The header class is used ambiguously in this case",
+    "evidence_d": "Paper-B, Section 4, Figure 3: Visualization of an image with erroneous annotations (a) and the revised annotations (b)",
+    "explanation": "Paper B revises the already existing public dataset from paper A and creates a more consistent and reliable revision to the dataset"
+}

@@ -1,0 +1,23 @@
+{
+    "pair_id": "pokharel-pair2",
+    "domain": "computer science",
+    "paper_a": {
+        "title": "LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking",
+        "authors": "Yupan Huang, Tengchao Lv, Lei Cui, Yutong Lu, Furu Wei",
+        "year": 2022,
+        "doi_or_url": "https://arxiv.org/abs/2204.08387"
+    },
+    "paper_b": {
+        "title": "LMDX: Language Model-based Document Information Extraction and Localization",
+        "authors": "Vincent Perot, Kai Kang, Florian Luisier, Guolong Su, Xiaoyu Sun, Ramya Sree Boppana, Zilong Wang, Zifeng Wang, Jiaqi Mu, Hao Zhang, Chen-Yu Lee, Nan Hua",
+        "year": 2024,
+        "doi_or_url": "https://arxiv.org/abs/2309.10952"
+    },
+    "conflicting_claim": "Pretrained Multimodal Representation with a dedicated visual encoding is necessary for obtaining State-of-the-Art Results in VRDU",
+    "conflict_type": "contradictory_results",
+    "evidence_a": "Paper-B, Section 3.2 Document Representation",
+    "evidence_b": "Paper-B, Section 4.1",
+    "evidence_c": "Paper-B, Section 4.2 Results",
+    "evidence_d": "Paper-B, Section 3",
+    "explanation": "Paper B finds that dedicated visual encoder isn't a absolute necessity for ontaining SOTA results for VRDU"
+}

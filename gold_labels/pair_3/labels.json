@@ -1,0 +1,22 @@
+{
+  "pair_id": "pokharel-pair3",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Deduplicating Training Data Mitigates Privacy Risks in Language Models",
+    "authors": "Nikhil Kandpal, Eric Wallace, Colin Raffel",
+    "year": 2022,
+    "doi_or_url": "https://arxiv.org/abs/2202.06539"
+  },
+  "paper_b": {
+    "title": "Analyzing Leakage of Personally Identifiable Information in Language Models",
+    "authors": "Nils Lukas, Ahmed Salem, Robert Sim, Shruti Tople, Lukas Wutschitz, Santiago Zanella-Béguelin",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2302.00539"
+  },
+  "conflicting_claim": "Dataset-level deduplication mitigates privacy risks in language models",
+  "conflict_type": "definition_scope_mismatch",
+  "evidence_a": "Paper-A, Section 5, Table 1",
+  "evidence_b": "Paper-B, Abstract, Section I",
+  "evidence_c": "Paper-B, Section I, Section III",
+  "explanation": "Paper A evaluates training-data sequence duplication and shows that removing exact duplicates reduces emitted training data and privacy attack success on repeated sequences, whereas Paper B studies PII leakage through extraction, reconstruction, and inference and finds that scrubbing reduces but does not prevent PII disclosure"
+}
