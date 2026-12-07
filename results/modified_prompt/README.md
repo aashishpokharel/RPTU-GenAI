@@ -45,6 +45,26 @@ sentences. Each run succeeded on the first API attempt.
 | Explanations that justify the label they chose | 4 / 6 |
 | Rubric sum (type + claim + explanation) | 13 / 18 (~72%) |
 
+### Explanation rubric (five-point, per run)
+
+| Pair | Strategy | Explanation score | Explanation match |
+| --- | --- | --- | --- |
+| `pair_1` | zero-shot | 5 | yes |
+| `pair_1` | two-shot | 5 | yes |
+| `pair_2` | zero-shot | 5 | yes |
+| `pair_2` | two-shot | 2 | partial |
+| `pair_3` | zero-shot | 0 | no |
+| `pair_3` | two-shot | 0 | no |
+| **Overall** | | **17 / 30** | **4 / 6** |
+
+Five points for a run mean the explanation is verifiable in the excerpt *and*
+isolates the gold conflict; 2 means it is largely verifiable but describes a
+different difference; 0 means it argues something the gold label does not name.
+Split by strategy: zero-shot **10 / 15** against two-shot **7 / 15**, and type
+match 2/3 against 1/3. Both `pair_3` explanations score 0 because they explain
+the papers' differing attack setups — true of the abstracts, but not the
+`definition_scope_mismatch` the gold label records.
+
 All three errors sit in the final inference sentence, never in the evidence
 sentences: `methodological_disagreements` is over-predicted (4 of 6 answers) and
 absorbs both `definition_scope_mismatch` cases, where the papers differ in what
