@@ -31,7 +31,7 @@
 \begin{center}
     {\Large \textbf{\color{accent} Assignment 1: Detecting Scientific Conflicts with Prompting}}\\[2pt]
     {\small \color{muted} Engineering with Generative AI \textbar{} WS 2026/27 \textbar{} RPTU Kaiserslautern-Landau}\\[1pt]
-    {\small \color{muted} Aashish Pokharel (436040) \textbar{} repo: \texttt{github.com/aashishpokharel/RPTU-GenAI}}
+    {\small \color{muted} Aashish Pokharel (436040) \textbar{} \texttt{https://github.com/aashishpokharel/RPTU-GenAI}}
 \end{center}
 \vspace{2pt}
 \hrule
@@ -47,7 +47,7 @@ Pairs were screened from arXiv abstracts in two areas, Visually Rich Document Un
 \end{itemize}
 
 \section{Prompting Strategies}
-All runs use DeepSeek-Chat through the DeepSeek API in JSON mode, with temperature 0.0, abstracts only, and a single message per pair. Both strategies send the same role, instruction, input and answer blocks; only the worked-example block differs, taking the prompt from 5.2k--6.4k characters per pair (zero-shot) to 11.5k--11.6k (two-shot). Table~\ref{tab:prompt} lists the blocks; the full templates are released with the code.
+All runs use an LLM API (DeepSeek, JSON mode), temperature 0.0, abstracts only, one message per run. Both strategies send the same role, instruction, input and answer blocks; only the worked-example block differs, taking the prompt from 5.2k--6.4k characters per pair (zero-shot) to 11.5k--11.6k (two-shot). Table~\ref{tab:prompt} lists the blocks; the full templates are released with the code.
 
 \begin{table}[!ht]
     \centering
@@ -71,11 +71,11 @@ All runs use DeepSeek-Chat through the DeepSeek API in JSON mode, with temperatu
 The six types offered are contradictory results, methodological disagreement, replication failure, definition/scope mismatch, effect-size disagreement and outdated information; the decision rule forbids refusing, so every run commits. The design is otherwise conservative: the label space is fixed in the prompt, temperature 0.0 with JSON mode makes all three answer fields checkable against the gold label, and the examples are always the \emph{other} two pairs, so no run sees its own gold answer.
 
 \section{Results \& Evaluation}
-Each answer was scored by hand on four criteria against the gold label we wrote for each pair: exact conflict-type match after normalising the type names, whether the disputed claim is correct and substantive, whether the explanation names and evidences the same conflict as the gold label, and how many explanation sentences are verifiable in the supplied abstracts. Table~\ref{tab:results} gives the three per-run judgements.
+Each answer was scored by hand on four criteria against the gold label we wrote for each pair: exact conflict-type match after normalising the type names, whether the disputed claim is correct and substantive, whether the explanation names and evidences the same conflict as the gold label, and a five-point explanation score for how far that explanation is verifiable in the abstracts and isolates the gold conflict. Table~\ref{tab:results} gives the three per-run judgements.
 
 \begin{table}[!ht]
     \centering
-    \caption{Judge scores per run. \emph{Match} = agreement with the gold labels; \emph{Explanation score} = explanation sentences verifiable in the supplied abstracts, out of three.}
+    \caption{Judge scores per run. \emph{Match} = agreement with the gold labels, where \emph{partial} means the explanation is partly right but does not isolate the gold conflict; \emph{Explanation score} = a five-point judgement of whether the explanation is verifiable in the abstracts and evidences the gold conflict.}
     \label{tab:results}
     \renewcommand{\arraystretch}{1.05}
     \footnotesize
@@ -85,33 +85,28 @@ Each answer was scored by hand on four criteria against the gold label we wrote 
         \cmidrule(lr){3-4}
         & & \textbf{Conflict type} & \textbf{Explanation} & \textbf{score} \\
         \midrule
-        pair 1 & zero-shot & yes & yes & 3/3 \\
-        pair 1 & two-shot  & yes & yes & 3/3 \\
-        pair 2 & zero-shot & yes & yes & 3/3 \\
-        pair 2 & two-shot  & no  & no  & 2/3 \\
-        pair 3 & zero-shot & no  & no  & 3/3 \\
-        pair 3 & two-shot  & no  & no  & 3/3 \\
+        pair 1 & zero-shot & yes & yes & 5 \\
+        pair 1 & two-shot  & yes & yes & 5 \\
+        pair 2 & zero-shot & yes & yes & 5 \\
+        pair 2 & two-shot  & no  & partial & 2 \\
+        pair 3 & zero-shot & no  & no  & 0 \\
+        pair 3 & two-shot  & no  & no  & 0 \\
         \midrule
-        \multicolumn{2}{@{}l}{\textbf{Overall}} & \textbf{3/6} & \textbf{3/6} & \textbf{17/18} \\
+        \multicolumn{2}{@{}l}{\textbf{Overall}} & \textbf{3/6} & \textbf{4/6} & \textbf{17/30} \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Zero-shot beats two-shot on types (2/3 vs.\ 1/3). Format compliance is identical (every explanation is exactly three sentences), so the loss is in content: two-shot claims are shorter (mean 148 vs.\ 252 characters) and two of the six assert only one paper's position instead of the point of conflict (pairs 1 and 2). The archived runs and the written judgements give claims correct in 5/6 runs and 17/18 explanation sentences verifiable in the abstracts, all on the first API attempt with a valid type. The errors sit in the final inference sentence, where \emph{methodological disagreement} is over-predicted (4/6), absorbing both \emph{definition/scope mismatch} cases and pair 2's two-shot run, whose gold type is \emph{contradictory results} -- the pull the pair 1 example creates. A rerun moved one label (pair 2 zero-shot, 3/6 to 2/6) but again chose \emph{methodological disagreement} 4/6, so the prior is systematic rather than sampling noise.
+Zero-shot beats two-shot on types (2/3 vs.\ 1/3) and on explanation quality: four of the six explanations match the gold conflict, counting pair 2's two-shot answer as partial, and the five-point rubric totals 17/30, split 10/15 for zero-shot against 7/15 for two-shot. Format compliance is identical (every explanation is exactly three sentences), so the loss is in content: two-shot claims are shorter (mean 148 vs.\ 252 characters) and two of the six assert only one paper's position instead of the point of conflict (pairs 1 and 2). Claims are substantively correct in 5/6 runs, and every answer arrived on the first API attempt with a valid type. The errors sit in the final inference sentence, where \emph{methodological disagreement} is over-predicted (4/6), absorbing both \emph{definition/scope mismatch} cases and pair 2's two-shot run, whose gold type is \emph{contradictory results} -- the pull the pair 1 example creates. Both pair 3 explanations score zero: they describe a difference in attack setup, which the abstracts do support, but not the definition/scope conflict the gold label names. A rerun moved one label (pair 2 zero-shot, 3/6 to 2/6) but again chose \emph{methodological disagreement} 4/6, so the prior is systematic rather than sampling noise.
 
 \section{Failure Analysis, Limitations \& Conclusion}
 \begin{itemize}
     \item \textbf{Case (pair 3, two-shot):} predicted \emph{methodological disagreement} for a gold \emph{definition/scope mismatch}; the explanation closes ``\dots stems from their differing attack setups and defenses (deduplication versus scrubbing and differential privacy) rather than from a shared benchmark.''
-    \item \textbf{Root cause:} the abstracts stress differing attacks and defences, which reads as a method difference, while a ``leak'' is a duplicated sequence in A and recoverable PII in B -- a definition the prompt never supplies. That evidence is in B's threat taxonomy and scrubbing evaluation (Sections I, III) and A's per-sequence counts (Section 5, Table 1), so both strategies fail on input, not on format.
 \end{itemize}
 
-Only pair 1 is decidable from abstracts, since both its texts take a position on FUNSD's annotation quality; pair 2 needs Perot et al.'s coordinate tokens and matched-budget tables (Sections 3.2, 4.1--4.2) to tell whether its two state-of-the-art claims really conflict. The missing evidence is \emph{definitions}, \emph{metric and threshold choices} and \emph{per-item error examples} -- exactly what separates the six types and what abstracts compress into slogans.
-
-Two caveats qualify these numbers. Six runs with a single annotator are a small sample, and because the rerun already moved one cell, a one-cell gap between strategies is inside noise; the direction rests on the rerun keeping \emph{methodological disagreement} at 4/6. And with abstracts only, the pair 3 error is partly an input limit shared by both strategies rather than a prompting artefact.
-
-Worked examples gained nothing and cost one type match: the example's label acts as a prior over the label space, not a demonstration of the discrimination procedure. Since the evidence separating the six types is largely absent from abstracts, the next step is to retrieve the relevant Methods passages and to pick examples per type so no single label dominates.
+Most of the failure cases stem from a single problem: incomplete information in the context provided. Since only the abstracts are used, and the model is explicitly instructed not to look for information beyond the prompt, it cannot determine whether a concrete conflict exists between the papers. Pair 3 needs the whole document, especially the evidence section, for a concrete conflict determination; this will be provided in later tasks, when the RAG implementation is done on the evidence.
 
 \section*{Use of AI Tools and Disclosure}
-LLM APIs were used in two roles: DeepSeek-Chat produced all model answers (one message per pair, temperature 0.0) and the raw responses are archived with the code; an AI coding assistant (Cline in VS Code) refactored the runner, built the tables and drafted this report. Pair selection, gold labels and the Table~\ref{tab:results} scores were reviewed by hand, and every number above can be re-derived from the released prompts and per-run outputs.
+Two kinds of LLM were used. A hosted LLM API (DeepSeek, JSON mode) produced all model answers, one message per pair at temperature 0.0, and the raw responses are archived with the code; an AI coding assistant (Cline in VS Code) refactored the runner and drafted this report. Pair selection, gold labels and the Table~\ref{tab:results} scores were reviewed by hand, and every number above can be re-derived from the released prompts and per-run outputs.
 
 \end{document}

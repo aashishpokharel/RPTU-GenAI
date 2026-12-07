@@ -23,9 +23,9 @@ Notes:
 - Every number in Table 2 and in the results paragraph is derived from
   `results/modified_prompt/pair_*_shot.json` and the judgements in
   `results/modified_prompt/README.md`. Table 2 groups its two `Match` sub-columns
-  (conflict type, explanation) under one header and adds an `Explanation score`
-  of verifiable explanation sentences per run (out of three), which sums to the
-  archived 17/18.
+  (conflict type, explanation) under one header and adds a five-point `Explanation
+  score` per run (5/5/5/2/0/0 = 17/30); the explanation match counts pair 2 two-shot
+  as `partial`, which is why the column reads 4/6 rather than 3/6.
 - The layout targets two pages (~1.88 pages when estimated from the source). If your
   TeX distribution renders it longer, shorten the worked-examples row of Table 1 or the
   last paragraph of the failure-analysis section first; the paper pairs, both tables and
