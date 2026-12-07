@@ -55,12 +55,12 @@
 \vspace{3pt}
 
 \section{Paper Pairs \& Selection Rationale}
-All three pairs sit in one corner of applied NLP -- document analysis (visually rich document understanding, VRDU) and model privacy -- and were screened from arXiv abstracts under two rules: keep only papers on the same dataset, benchmark or question, and read until the disagreement is two incompatible positions rather than a wording difference.
+Pairs were screened from arXiv abstracts in two areas, Visually Rich Document Understanding (VRDU) and language-model privacy; only papers on the same dataset, benchmark or question were kept, and each was read until its disagreement was two incompatible positions rather than a wording difference. All three revolve around document analysis and privacy.
 
 \begin{itemize}
-    \item \textbf{Pair 1 (methodological, \texttt{pokharel-pair1}):} Jaume et al.\ (2019), \textit{FUNSD}, vs.\ Vu \& Nguyen (2020), \textit{Revising FUNSD}. Claim in dispute: ``FUNSD provides a consistent, reliable benchmark for form understanding.'' Picked because conflicts start before modelling, in dataset curation.
-    \item \textbf{Pair 2 (contradictory results, \texttt{pokharel-pair2}):} Huang et al.\ (2022), \textit{LayoutLMv3}, vs.\ Perot et al.\ (2024), \textit{LMDX}. Claim in dispute: ``a dedicated visual encoding is necessary for state-of-the-art results in VRDU.'' Picked to mark the field's LLM turn, where prompting drops that dependency.
-    \item \textbf{Pair 3 (definition/scope, \texttt{pokharel-pair3}):} Kandpal et al.\ (2022), \textit{Deduplicating Training Data}, vs.\ Lukas et al.\ (2023), \textit{Analyzing Leakage of PII}. Claim in dispute: ``dataset-level deduplication mitigates privacy risks in language models.'' Picked because attacks differ in kind, and masking or deduplication alone does not preserve privacy.
+    \item \textbf{Pair 1 (methodological, \texttt{pokharel-pair1}):} Jaume et al.\ (2019), \textit{FUNSD}, vs.\ Vu \& Nguyen (2020), \textit{Revising FUNSD}. Conflict: ``FUNSD provides a consistent, reliable benchmark for form understanding.'' Rationale: to show that conflicts arise not only in model development but in dataset curation too.
+    \item \textbf{Pair 2 (contradictory results, \texttt{pokharel-pair2}):} Huang et al.\ (2022), \textit{LayoutLMv3}, vs.\ Perot et al.\ (2024), \textit{LMDX}. Conflict: ``a dedicated visual encoding is necessary for state-of-the-art results in VRDU.'' Rationale: to show how the domain moved with the rise of LLMs, where the multimodal dependency can be avoided with prompting.
+    \item \textbf{Pair 3 (definition/scope, \texttt{pokharel-pair3}):} Kandpal et al.\ (2022), \textit{Deduplicating Training Data}, vs.\ Lukas et al.\ (2023), \textit{Analyzing Leakage of PII}. Conflict: ``dataset-level deduplication mitigates privacy risks in language models.'' Rationale: to show that systems are attacked in several ways, and that masking and deduplication alone cannot preserve privacy.
 \end{itemize}
 
 \section{Prompting Strategies}
@@ -80,7 +80,7 @@ All runs use \texttt{deepseek-chat} (DeepSeek API, JSON mode), temperature 0.0, 
                   explanation
 \end{lstlisting}
 
-The six types offered are contradictory results, methodological disagreement, replication failure, definition/scope mismatch, effect-size disagreement and outdated information; the decision rule asks for the closest type and forbids refusing, so every run commits. The design is otherwise conservative: the label space is fixed in the prompt, temperature 0.0 with JSON mode makes all three fields checkable against the gold file, and the examples are always the \emph{other} two pairs, so no run sees its own gold answer.
+The six types offered are contradictory results, methodological disagreement, replication failure, definition/scope mismatch, effect-size disagreement and outdated information; the decision rule forbids refusing, so every run commits. The design is otherwise conservative: the label space is fixed in the prompt, temperature 0.0 with JSON mode makes all three fields checkable against the gold file, and the examples are always the \emph{other} two pairs, so no run sees its own gold answer.
 
 \section{Results \& Evaluation}
 Each answer was scored by hand on four criteria against \texttt{gold\_labels/pair\_N/labels.json}: exact \texttt{conflict\_type} match after slug normalisation, whether the claim is correct and substantive, whether the explanation names and evidences the same conflict as the gold label, and how many explanation sentences are verifiable in the supplied abstracts. Table~\ref{tab:results} gives the three per-run judgements.
@@ -121,7 +121,7 @@ Only pair 1 is decidable from abstracts, since both its texts take a position on
 
 Two caveats qualify these numbers. Six runs with a single annotator are a small sample, and because the rerun already moved one cell, a one-cell gap between strategies is inside noise; the direction rests on the rerun keeping \texttt{methodological\_disagreements} at 4/6. And with abstracts only, the pair 3 error is partly an input limit shared by both strategies rather than a prompting artefact.
 
-Worked examples did not improve format compliance -- all six explanations were already three sentences -- and cost one type match: the example's label acts as a prior over the label space, not as a demonstration of the discrimination procedure. Since the evidence separating the six types is largely absent from abstracts, the next step is to retrieve the relevant Methods passages and to pick examples per type so no single label dominates.
+Worked examples gained nothing and cost one type match: the example's label acts as a prior over the label space, not a demonstration of the discrimination procedure. Since the evidence separating the six types is largely absent from abstracts, the next step is to retrieve the relevant Methods passages and to pick examples per type so no single label dominates.
 
 \section*{Use of AI Tools and Disclosure}
 LLM APIs were used in two roles: \texttt{deepseek-chat} produced all model answers, sent by \texttt{src/run\_prompting.py} (one message per pair, temperature 0.0) and stored as raw JSON in \texttt{results/modified\_prompt/}; an AI coding assistant (Cline in VS Code) refactored the runner, built the table and drafted this report. Pair selection, gold labels and the Table~\ref{tab:results} scores were reviewed by hand, and every number above can be re-derived from the prompts and per-run JSON files in the repository.
